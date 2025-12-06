@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  frontend:
+    image: kirupha28/frontend:latest
+    container_name: frontend
+    restart: always
+
+  backend:
+    image: kirupha28/backend:latest
+    container_name: backend
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/mydb
+    restart: always
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    volumes:
+      - /home/ubuntu/project/nginx.conf:/etc/nginx/nginx.conf
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  mongo_data:
+
